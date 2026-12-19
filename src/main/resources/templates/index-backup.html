@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracker</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: white;
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        header h1 {
+            font-size: 36px;
+            color: #42e695;
+        }
+
+        header p {
+            margin-top: 10px;
+            color: #ddd;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            color: #222;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 28px;
+            font-weight: bold;
+            color: #11998e;
+        }
+
+        .card span {
+            display: block;
+            margin-top: 8px;
+            color: #666;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 11px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            width: auto;
+            min-width: 75px;
+            padding: 8px 12px;
+            margin: 0;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-top: 35px;
+            padding: 25px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+        }
+
+        .history {
+            margin-top: 30px;
+            background: white;
+            color: #222;
+            padding: 25px;
+            border-radius: 15px;
+            overflow-x: auto;
+        }
+
+        .history h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #11998e;
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Fitness Tracker</h1>
+        <p>Track your activity. Stay healthy. Reach your goals!</p>
+    </header>
+
+    <section class="dashboard">
+
+        <div class="card">
+            <h2>👟 Daily Steps</h2>
+            <p id="steps">0</p>
+            <span>Steps Today</span>
+            <input type="number" id="stepInput"
+                   placeholder="Enter your steps" min="1">
+            <button onclick="addSteps()">Add Steps</button>
+        </div>
+
+        <div class="card">
+            <h2>🔥 Calories</h2>
+            <p id="calories">0</p>
+            <span>Calories Burned</span>
+            <input type="number" id="calorieInput"
+                   placeholder="Enter calories" min="1">
+            <button onclick="addCalories()">Add Calories</button>
+        </div>
+
+        <div class="card">
+            <h2>🏃 Workout</h2>
+            <p id="workout">0</p>
+            <span>Minutes Today</span>
+            <input type="number" id="workoutInput"
+                   placeholder="Enter workout minutes" min="1">
+            <button onclick="addWorkout()">Add Workout</button>
+        </div>
+
+        <div class="card">
+            <h2>🎯 Daily Goal</h2>
+            <p id="goal">0%</p>
+            <span>Steps Goal Completed</span>
+        </div>
+
+    </section>
+
+    <div class="welcome">
+        <h2>Welcome to Your Fitness Dashboard!</h2>
+        <p>Start tracking your daily fitness activities.</p>
+        <p id="saveStatus">Loading your fitness data...</p>
+    </div>
+
+    <section class="history">
+
+        <h2>📊 Today's Fitness Summary</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Activity</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>👟 Daily Steps</td>
+                    <td id="historySteps">0</td>
+                </tr>
+                <tr>
+                    <td>🔥 Calories</td>
+                    <td id="historyCalories">0</td>
+                </tr>
+                <tr>
+                    <td>🏃 Workout Minutes</td>
+                    <td id="historyWorkout">0</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </section>
+
+    <section class="history">
+
+        <h2>📅 Date-wise Fitness History</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Steps</th>
+                    <th>Calories</th>
+                    <th>Workout Minutes</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="historyTable">
+                <tr>
+                    <td colspan="5">Loading history...</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </section>
+
+</div>
+
+<script>
+
+    let totalSteps = 0;
+    let totalCalories = 0;
+    let totalWorkout = 0;
+
+    const dailyStepGoal = 10000;
+
+    function updateDashboard() {
+
+        document.getElementById("steps").innerText = totalSteps;
+        document.getElementById("calories").innerText = totalCalories;
+        document.getElementById("workout").innerText = totalWorkout;
+
+        document.getElementById("historySteps").innerText = totalSteps;
+        document.getElementById("historyCalories").innerText = totalCalories;
+        document.getElementById("historyWorkout").innerText = totalWorkout;
+
+        let percentage = Math.min(
+            Math.round((totalSteps / dailyStepGoal) * 100), 100
+        );
+
+        document.getElementById("goal").innerText = percentage + "%";
+    }
+
+    async function saveActivity() {
+
+        const status = document.getElementById("saveStatus");
+
+        status.innerText = "Saving data...";
+
+        try {
+
+            const response = await fetch("/api/activity", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    steps: totalSteps,
+                    calories: totalCalories,
+                    workoutMinutes: totalWorkout
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error("Could not save data");
+            }
+
+            status.innerText = "Data saved successfully!";
+
+            await loadHistory();
+
+        } catch (error) {
+
+            console.error(error);
+            status.innerText = "Unable to save data.";
+            alert("Database connection failed!");
+
+        }
+    }
+
+    async function loadActivity() {
+
+        try {
+
+            const response = await fetch("/api/activity/today");
+
+            if (!response.ok) {
+                throw new Error("Could not load data");
+            }
+
+            const activity = await response.json();
+
+            totalSteps = activity.steps || 0;
+            totalCalories = activity.calories || 0;
+            totalWorkout = activity.workoutMinutes || 0;
+
+            updateDashboard();
+
+            document.getElementById("saveStatus").innerText =
+                "Your fitness data is ready!";
+
+            await loadHistory();
+
+        } catch (error) {
+
+            console.error(error);
+
+            document.getElementById("saveStatus").innerText =
+                "Unable to load fitness data.";
+
+        }
+    }
+
+    async function loadHistory() {
+
+        try {
+
+            const response = await fetch("/api/activity/history");
+
+            if (!response.ok) {
+                throw new Error("Could not load history");
+            }
+
+            const records = await response.json();
+
+            const table = document.getElementById("historyTable");
+
+            table.innerHTML = "";
+
+            if (records.length === 0) {
+
+                table.innerHTML =
+                    '<tr><td colspan="5">No fitness records found.</td></tr>';
+
+                return;
+            }
+
+            records.forEach(record => {
+
+                const row = document.createElement("tr");
+
+                const values = [
+                    record.activityDate,
+                    record.steps,
+                    record.calories,
+                    record.workoutMinutes
+                ];
+
+                values.forEach(value => {
+
+                    const cell = document.createElement("td");
+                    cell.textContent = value ?? 0;
+                    row.appendChild(cell);
+
+                });
+
+                const actionCell = document.createElement("td");
+
+                const deleteButton = document.createElement("button");
+
+                deleteButton.innerText = "Delete";
+                deleteButton.className = "delete-btn";
+
+                deleteButton.addEventListener("click", function() {
+                    deleteActivity(record.id);
+                });
+
+                actionCell.appendChild(deleteButton);
+                row.appendChild(actionCell);
+
+                table.appendChild(row);
+
+            });
+
+        } catch (error) {
+
+            console.error(error);
+
+            document.getElementById("historyTable").innerHTML =
+                '<tr><td colspan="5">Unable to load history.</td></tr>';
+
+        }
+    }
+
+    async function deleteActivity(id) {
+
+        const confirmDelete = confirm(
+            "Are you sure you want to delete this fitness record?"
+        );
+
+        if (!confirmDelete) {
+            return;
+        }
+
+        try {
+
+            const response = await fetch("/api/activity/" + id, {
+                method: "DELETE"
+            });
+
+            if (!response.ok) {
+                throw new Error("Could not delete activity");
+            }
+
+            await loadActivity();
+
+            document.getElementById("saveStatus").innerText =
+                "Activity deleted successfully!";
+
+        } catch (error) {
+
+            console.error(error);
+            alert("Unable to delete activity.");
+
+        }
+    }
+
+    async function addSteps() {
+
+        let input = document.getElementById("stepInput");
+        let steps = Number(input.value);
+
+        if (input.value === "" || !Number.isInteger(steps) || steps <= 0) {
+            alert("Please enter a valid number of steps!");
+            return;
+        }
+
+        totalSteps += steps;
+
+        updateDashboard();
+        input.value = "";
+
+        await saveActivity();
+    }
+
+    async function addCalories() {
+
+        let input = document.getElementById("calorieInput");
+        let calories = Number(input.value);
+
+        if (input.value === "" || !Number.isInteger(calories) || calories <= 0) {
+            alert("Please enter a valid calorie amount!");
+            return;
+        }
+
+        totalCalories += calories;
+
+        updateDashboard();
+        input.value = "";
+
+        await saveActivity();
+    }
+
+    async function addWorkout() {
+
+        let input = document.getElementById("workoutInput");
+        let minutes = Number(input.value);
+
+        if (input.value === "" || !Number.isInteger(minutes) || minutes <= 0) {
+            alert("Please enter valid workout minutes!");
+            return;
+        }
+
+        totalWorkout += minutes;
+
+        updateDashboard();
+        input.value = "";
+
+        await saveActivity();
+    }
+
+    window.addEventListener("DOMContentLoaded", loadActivity);
+
+</script>
+
+</body>
+</html>
