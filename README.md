@@ -1,4 +1,4 @@
-
+﻿
 # Fitness Tracker App
 
 A web-based Fitness Tracker application built using Java Spring Boot. It helps users record daily fitness activities, monitor progress, view reports, and track achievements.
@@ -38,21 +38,21 @@ A web-based Fitness Tracker application built using Java Spring Boot. It helps u
 
 ```text
 fitness-tracker/
-├── src/
-│   └── main/
-│       ├── java/
-│       │   └── com/codealpha/fitnesstracker/
-│       │       ├── controller/
-│       │       ├── repository/
-│       │       ├── FitnessActivity.java
-│       │       └── FitnessTrackerApplication.java
-│       └── resources/
-│           ├── static/
-│           ├── templates/
-│           └── application.properties
-├── data/
-├── pom.xml
-└── README.md
+â”œâ”€â”€ src/
+â”‚   â””â”€â”€ main/
+â”‚       â”œâ”€â”€ java/
+â”‚       â”‚   â””â”€â”€ com/codealpha/fitnesstracker/
+â”‚       â”‚       â”œâ”€â”€ controller/
+â”‚       â”‚       â”œâ”€â”€ repository/
+â”‚       â”‚       â”œâ”€â”€ FitnessActivity.java
+â”‚       â”‚       â””â”€â”€ FitnessTrackerApplication.java
+â”‚       â””â”€â”€ resources/
+â”‚           â”œâ”€â”€ static/
+â”‚           â”œâ”€â”€ templates/
+â”‚           â””â”€â”€ application.properties
+â”œâ”€â”€ data/
+â”œâ”€â”€ pom.xml
+â””â”€â”€ README.md
 ```
 
 ## How to Run the Project
@@ -68,7 +68,7 @@ git clone https://github.com/kishorekumar2007/fitness-tracker-app.git
 3. Run the application:
 
 ```bash
-.\mvnw.cmd spring-boot:run
+.mvnw.cmd spring-boot:run
 ```
 
 4. Open your browser:
@@ -90,3 +90,4 @@ GitHub: [kishorekumar2007](https://github.com/kishorekumar2007)
 ## License
 
 This project is created for learning and educational purposes.
+
