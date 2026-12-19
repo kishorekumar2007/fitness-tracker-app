@@ -3,6 +3,10 @@
 
 A web-based Fitness Tracker application built using Java Spring Boot. It helps users record daily fitness activities, monitor progress, view reports, and track achievements.
 
+## Application Screenshot
+
+![Fitness Tracker Dashboard](./screenshots/dashboard.png)
+
 ## Features
 
 - Add daily fitness activities.
@@ -90,4 +94,8 @@ GitHub: [kishorekumar2007](https://github.com/kishorekumar2007)
 ## License
 
 This project is created for learning and educational purposes.
+
+
+
+
 
